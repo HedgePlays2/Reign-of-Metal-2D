@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#08130f">
+  <meta name="description" content="Reign of Metal — a 2D Sonic fan game.">
+  <title>Reign of Metal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Reign of Metal home"><span class="brand-mark">R</span><span>REIGN <b>OF METAL</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> PIXEL PLATFORMER <span class="build">PROTOTYPE 0.1</span></div>
+    </header>
+    <section class="game-frame" aria-label="Game">
+      <canvas id="game" width="960" height="540" aria-label="Reign of Metal game canvas"></canvas>
+      <div class="scanlines"></div>
+      <div class="hud">
+        <div class="hud-left">
+          <div class="hud-label">SCORE</div><div id="score" class="hud-value">000000</div>
+          <div class="hud-label">RINGS</div><div id="rings" class="hud-value ring-value">00</div>
+        </div>
+        <div class="stage-name"><span>ZONE 01</span><strong>IRONWOOD WORKS</strong></div>
+        <div class="hud-right"><div class="hud-label">TIME</div><div id="time" class="hud-value">00:00</div><div id="lives" class="hud-label">♥ ♥ ♥</div></div>
+      </div>
+      <div id="start-screen" class="overlay">
+        <div class="eyebrow">A NEW 2D ADVENTURE</div>
+        <h1>REIGN <span>OF METAL</span></h1>
+        <p class="subtitle">THE FACTORY IS ALIVE.</p>
+        <p class="intro">Eggman's machines have taken over Ironwood. Run fast, find the hidden routes, and shut the factory down.</p>
+        <button id="start-button" class="primary-button">START GAME <span>▶</span></button>
+        <div class="control-hint">MOVE <kbd>←</kbd><kbd>→</kbd> &nbsp; JUMP <kbd>Z</kbd> / <kbd>SPACE</kbd> &nbsp; ROLL <kbd>↓</kbd></div>
+      </div>
+      <div id="pause-screen" class="overlay hidden">
+        <div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2>
+        <button id="resume-button" class="primary-button">RESUME <span>▶</span></button>
+        <div class="control-hint">PRESS <kbd>ESC</kbd> TO RESUME</div>
+      </div>
+      <div id="game-over" class="overlay hidden">
+        <div class="eyebrow">SYSTEM FAILURE</div><h2>OUT OF LIVES</h2>
+        <button id="retry-button" class="primary-button">TRY AGAIN <span>↻</span></button>
+      </div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button data-key="left" aria-label="Move left">◀</button>
+          <button data-key="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="action-pad">
+          <button data-key="down" aria-label="Roll">▼</button>
+          <button class="jump-button" data-key="jump" aria-label="Jump">A</button>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <span>© REIGN OF METAL FAN PROJECT</span>
+      <span>BUILT FOR THE OPEN WEB <i>◆</i></span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

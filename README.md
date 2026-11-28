@@ -9,7 +9,8 @@ Once GitHub Pages finishes deploying: https://hedgeplays2.github.io/Reign-of-Met
 ## Current prototype
 
 - Sonic is the only playable character.
-- Pixel-style Ironwood Works factory stage with a scrolling camera.
+- Extended Ironwood Works factory stage with a scrolling camera and multiple platform routes.
+- Original pixel-art Sonic sprite sheet with idle, walk, run, and jump animation rows.
 - Run, jump, roll, collect rings, bounce on springs, and stomp Badniks.
 - Checkpoint progress, score, lives, timer, pause, and level-clear state.
 - Keyboard controls and touch controls for phones/tablets.

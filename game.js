@@ -1,7 +1,7 @@
 (() => {
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
-  const W=960,H=540, WORLD=4200, FLOOR=455;
+  const W=960,H=540, WORLD=7200, FLOOR=455;
   ctx.imageSmoothingEnabled=false;
   const $=id=>document.getElementById(id);
   const ui={score:$('score'),rings:$('rings'),time:$('time'),lives:$('lives'),start:$('start-screen'),pause:$('pause-screen'),over:$('game-over')};
@@ -9,17 +9,17 @@
   let running=false,paused=false,last=0,elapsed=0,camera=0,score=0,rings=0,lives=3,checkpoint=120,invuln=0;
   const platforms=[
     {x:0,y:FLOOR,w:720,h:90},{x:790,y:FLOOR,w:620,h:90},{x:1480,y:FLOOR,w:800,h:90},
-    {x:2370,y:FLOOR,w:800,h:90},{x:3260,y:FLOOR,w:940,h:90},
+    {x:2370,y:FLOOR,w:800,h:90},{x:3260,y:FLOOR,w:3940,h:90},
     {x:340,y:365,w:190,h:18},{x:590,y:310,w:150,h:18},{x:930,y:365,w:180,h:18},
     {x:1190,y:320,w:170,h:18},{x:1590,y:365,w:190,h:18},{x:1860,y:300,w:190,h:18},
     {x:2160,y:355,w:170,h:18},{x:2510,y:365,w:190,h:18},{x:2800,y:305,w:190,h:18},
-    {x:3100,y:360,w:190,h:18},{x:3500,y:355,w:200,h:18},{x:3800,y:300,w:180,h:18}
+    {x:3100,y:360,w:190,h:18},{x:3500,y:355,w:200,h:18},{x:3800,y:300,w:180,h:18},{x:4210,y:365,w:200,h:18},{x:4490,y:305,w:190,h:18},{x:4800,y:355,w:210,h:18},{x:5130,y:300,w:190,h:18},{x:5430,y:365,w:210,h:18},{x:5740,y:315,w:190,h:18},{x:6040,y:355,w:220,h:18},{x:6380,y:300,w:200,h:18},{x:6700,y:355,w:220,h:18}
   ];
   const ringSpots=[];
   function ringLine(x,y,n,dx=28,dy=0){for(let i=0;i<n;i++)ringSpots.push({x:x+i*dx,y:y+i*dy,got:false});}
-  ringLine(170,400,8);ringLine(370,325,6);ringLine(610,270,5);ringLine(850,400,7);ringLine(950,325,6);ringLine(1200,275,6);ringLine(1510,400,7);ringLine(1640,325,6);ringLine(1880,255,7);ringLine(2180,315,6);ringLine(2430,400,8);ringLine(2550,325,6);ringLine(2830,260,7);ringLine(3130,320,6);ringLine(3330,400,8);ringLine(3540,315,7);ringLine(3830,255,7);
-  const springs=[{x:700,y:425},{x:1380,y:425},{x:2280,y:425},{x:3190,y:425}];
-  const enemies=[{x:560,y:425,min:500,max:680,v:1.1,alive:true},{x:1110,y:425,min:1000,max:1300,v:-1.2,alive:true},{x:2010,y:425,min:1920,max:2200,v:1.3,alive:true},{x:2900,y:425,min:2820,max:3100,v:-1.1,alive:true},{x:3650,y:425,min:3500,max:3900,v:1.4,alive:true}];
+  ringLine(170,400,8);ringLine(370,325,6);ringLine(610,270,5);ringLine(850,400,7);ringLine(950,325,6);ringLine(1200,275,6);ringLine(1510,400,7);ringLine(1640,325,6);ringLine(1880,255,7);ringLine(2180,315,6);ringLine(2430,400,8);ringLine(2550,325,6);ringLine(2830,260,7);ringLine(3130,320,6);ringLine(3330,400,8);ringLine(3540,315,7);ringLine(3830,255,7);ringLine(4230,325,7);ringLine(4510,260,7);ringLine(4830,310,8);ringLine(5160,255,7);ringLine(5460,320,8);ringLine(5770,270,7);ringLine(6070,310,8);ringLine(6410,255,7);ringLine(6730,310,8);
+  const springs=[{x:700,y:425},{x:1380,y:425},{x:2280,y:425},{x:3190,y:425},{x:4140,y:425},{x:5000,y:425},{x:5900,y:425},{x:6600,y:425}];
+  const enemies=[{x:560,y:425,min:500,max:680,v:1.1,alive:true},{x:1110,y:425,min:1000,max:1300,v:-1.2,alive:true},{x:2010,y:425,min:1920,max:2200,v:1.3,alive:true},{x:2900,y:425,min:2820,max:3100,v:-1.1,alive:true},{x:3650,y:425,min:3500,max:3900,v:1.4,alive:true},{x:4380,y:425,min:4250,max:4680,v:1.2,alive:true},{x:5270,y:425,min:5180,max:5580,v:-1.3,alive:true},{x:6160,y:425,min:6100,max:6520,v:1.2,alive:true},{x:6860,y:425,min:6770,max:7040,v:-1.4,alive:true}];
   const player={x:100,y:390,vx:0,vy:0,w:30,h:42,onGround:false,facing:1,rolling:false};
   function reset(){player.x=100;player.y=390;player.vx=0;player.vy=0;camera=0;elapsed=0;score=0;rings=0;lives=3;checkpoint=120;invuln=0;ringSpots.forEach(r=>r.got=false);enemies.forEach(e=>e.alive=true);running=true;paused=false;ui.start.classList.add('hidden');ui.over.classList.add('hidden');ui.pause.classList.add('hidden');}
   function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h);}
@@ -39,16 +39,24 @@
     for(let i=0;i<13;i++){let x=i*360-camera*.95;if(x<-80||x>W+80)continue;rect(x,415,52,40,'#293a34');rect(x+7,421,38,6,'#9a5a3b');rect(x+13,434,8,8,'#e7bd57');rect(x+31,434,8,8,'#e7bd57');}
   }
   function drawRing(r){let x=r.x-camera;if(r.got||x<-20||x>W+20)return;ctx.strokeStyle='#fff0a1';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,r.y,7,10,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#e6aa32';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,r.y,4,7,0,0,Math.PI*2);ctx.stroke();}
+  const sonicSheet=new Image();
+  let sonicSheetReady=false;
+  sonicSheet.onload=()=>{sonicSheetReady=true;};
+  sonicSheet.src='assets/sonic-sprites.svg';
   function drawSonic(){
     let x=player.x-camera,y=player.y;
     if(invuln>0&&Math.floor(invuln/5)%2===0)return;
-    ctx.save();ctx.translate(x+player.w/2,y+player.h/2);if(player.facing<0)ctx.scale(-1,1);
-    if(player.rolling){ctx.fillStyle='#1679e8';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7bc7ff';ctx.fillRect(-7,-5,13,5);ctx.restore();return;}
-    // stylized original pixel Sonic silhouette
-    rect(-7,-18,19,27,'#1269d0');rect(-12,-13,8,14,'#1269d0');rect(7,-10,9,18,'#1269d0');
-    rect(-9,-22,17,9,'#1679e8');rect(-15,-18,10,7,'#1679e8');rect(4,-24,9,8,'#1679e8');rect(10,-17,8,8,'#1679e8');
-    rect(-3,-10,14,13,'#f1c59a');rect(7,-17,8,7,'#fff');rect(11,-16,3,4,'#17232a');
-    rect(-5,7,10,10,'#f1c59a');rect(-12,16,16,6,'#e33c32');rect(5,15,16,7,'#e33c32');rect(-14,20,19,4,'#fff');rect(3,19,22,4,'#fff');
+    const speed=Math.abs(player.vx);
+    let row=player.rolling?3:(!player.onGround?3:(speed>4?2:(speed>.45?1:0)));
+    let rate=row===2?17:(row===1?9:(row===3?7:3));
+    let frame=Math.floor(elapsed*rate)%4;
+    ctx.save();
+    if(player.facing<0){ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(-1,1);ctx.translate(-(x+player.w/2),-(y+player.h/2));}
+    if(sonicSheetReady){
+      ctx.drawImage(sonicSheet,frame*48,row*48,48,48,x-9,y-4,48,48);
+    }else{
+      rect(x+4,y+5,22,29,'#1679e8');rect(x+1,y+2,20,8,'#1679e8');rect(x+13,y+13,14,8,'#f1c59a');rect(x+18,y+9,7,6,'#fff');rect(x+20,y+10,3,4,'#17232a');rect(x+1,y+31,15,7,'#e33c32');rect(x+15,y+31,16,7,'#e33c32');
+    }
     ctx.restore();
   }
   function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rect(x-14,e.y-23,28,22,'#b64b37');rect(x-18,e.y-15,36,8,'#d86b42');rect(x-10,e.y-27,7,6,'#f3d56d');rect(x+4,e.y-27,7,6,'#f3d56d');rect(x-10,e.y-1,8,7,'#39443c');rect(x+5,e.y-1,8,7,'#39443c');}
@@ -57,7 +65,7 @@
   function draw(){
     drawBackground();drawTerrain();drawCheckpoint();springs.forEach(drawSpring);ringSpots.forEach(drawRing);enemies.forEach(drawEnemy);drawSonic();
     // finish gate marker
-    let fx=4100-camera;if(fx>-40&&fx<W+40){rect(fx,320,8,135,'#d6e8d2');rect(fx+8,320,54,34,'#8dff54');rect(fx+8,354,34,5,'#244c36');}
+    let fx=7100-camera;if(fx>-40&&fx<W+40){rect(fx,320,8,135,'#d6e8d2');rect(fx+8,320,54,34,'#8dff54');rect(fx+8,354,34,5,'#244c36');}
   }
   function collide(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
   function update(dt){
@@ -78,7 +86,7 @@
     enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v;if(e.x<e.min||e.x>e.max)e.v*=-1;let eb={x:e.x-14,y:e.y-25,w:28,h:30};if(collide(box,eb)){if(player.vy>1&&player.y+player.h-10<e.y-8){e.alive=false;player.vy=-8;score+=500;}else if(invuln<=0)hurt(false);}});
     if(player.x>checkpoint)checkpoint=player.x;
     camera=Math.max(0,Math.min(WORLD-W,player.x-W*.38));
-    if(player.x>4080){running=false;ui.pause.classList.add('hidden');ui.start.classList.remove('hidden');ui.start.querySelector('.eyebrow').textContent='ZONE CLEAR';ui.start.querySelector('h1').innerHTML='FACTORY <span>BREACHED</span>';ui.start.querySelector('.subtitle').textContent='NICE RUN, SPEEDSTER.';ui.start.querySelector('.intro').textContent='You made it through Ironwood Works. More of Reign of Metal is coming.';ui.start.querySelector('#start-button').textContent='PLAY AGAIN  ↻';}
+    if(player.x>7080){running=false;ui.pause.classList.add('hidden');ui.start.classList.remove('hidden');ui.start.querySelector('.eyebrow').textContent='ZONE CLEAR';ui.start.querySelector('h1').innerHTML='FACTORY <span>BREACHED</span>';ui.start.querySelector('.subtitle').textContent='NICE RUN, SPEEDSTER.';ui.start.querySelector('.intro').textContent='You conquered the extended Ironwood Works run. More zones and Metal Sonic are next.';ui.start.querySelector('#start-button').textContent='PLAY AGAIN  ↻';}
     updateHud();
   }
   function hurt(fall){if(invuln>0)return;if(rings>0&&!fall){rings=Math.max(0,rings-10);invuln=100;player.vy=-5;player.vx=-player.facing*4;return;}lives--;if(lives<=0){running=false;ui.over.classList.remove('hidden');}else{player.x=checkpoint;player.y=350;player.vx=0;player.vy=-5;invuln=110;}updateHud();}
